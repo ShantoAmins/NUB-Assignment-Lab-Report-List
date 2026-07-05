@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUB Assignment & Lab Report List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+  :root{
+    --paper:#F7F3EA;
+    --paper-line:#E2D9C4;
+    --ink:#1E2A44;
+    --ink-soft:#4A5670;
+    --amber:#C97A2B;
+    --amber-soft:#F0DDBE;
+    --green:#3E6B4F;
+    --red:#B4483A;
+    --card:#FFFDF8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size:100% 42px;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  header{
+    padding:36px 20px 20px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(16px,4.6vw,20px);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:6px;
+    white-space:nowrap;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(26px,7vw,38px);
+    margin:0;
+    line-height:1.15;
+  }
+  .meta-line{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .meta-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.03em;
+    margin-top:3px;
+  }
+  .header-actions{
+    position:absolute;
+    top:18px;
+    right:16px;
+    display:flex;
+    gap:8px;
+  }
+  .icon-btn, .lock-btn{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .icon-btn{
+    width:34px;
+    height:34px;
+    font-size:16px;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .icon-btn.spin{animation:spin .6s linear;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .lock-btn{padding:7px 12px;}
+  .lock-btn.on{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+
+  .container{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+
+  .sem-tabs{
+    display:none;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:6px;
+    margin-bottom:16px;
+  }
+  .sem-tabs.show{display:flex;}
+  .sem-tab{
+    flex:0 0 auto;
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:20px;
+    padding:7px 14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    white-space:nowrap;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .sem-tab.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+  .archived-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);flex:0 0 auto;}
+  .sem-tab-add{
+    background:transparent;
+    border:1px dashed var(--amber);
+    color:var(--amber);
+  }
+
+  .dashboard{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .stat{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:10px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:28px;
+    color:var(--ink);
+  }
+  .stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .archive-banner{
+    display:none;
+    background:var(--paper);
+    border:1px dashed var(--paper-line);
+    color:var(--ink-soft);
+    font-size:12px;
+    padding:8px 12px;
+    border-radius:8px;
+    margin-bottom:14px;
+    text-align:center;
+  }
+  .archive-banner.show{display:block;}
+
+  .edit-banner{
+    display:none;
+    background:var(--amber-soft);
+    border:1px solid var(--amber);
+    color:#7A4614;
+    font-size:12.5px;
+    font-family:'IBM Plex Mono',monospace;
+    padding:8px 12px;
+    border-radius:8px;
+    margin-bottom:16px;
+    text-align:center;
+  }
+  .edit-banner.show{display:block;}
+
+  .add-subject-row{
+    display:none;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .add-subject-row.show{display:flex;}
+  .add-subject-row input{
+    flex:1;
+    padding:10px 12px;
+    border:1px solid var(--paper-line);
+    border-radius:8px;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:14px;
+    background:var(--card);
+  }
+  .add-subject-row button{
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    border-radius:8px;
+    padding:0 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    cursor:pointer;
+  }
+
+  .subject{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:12px;
+    margin-bottom:12px;
+    overflow:hidden;
+    animation:cardIn .25s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(4px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .skel-card{
+    height:56px;
+    border-radius:12px;
+    margin-bottom:12px;
+    background:linear-gradient(90deg, var(--card) 25%, var(--paper-line) 50%, var(--card) 75%);
+    background-size:200% 100%;
+    animation:shimmer 1.4s ease-in-out infinite;
+    border:1px solid var(--paper-line);
+  }
+  @keyframes shimmer{
+    0%{ background-position:200% 0; }
+    100%{ background-position:-200% 0; }
+  }
+  .subject.pending{opacity:.55;}
+  .subject-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+  }
+  .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    min-width:22px;
+  }
+  .subject-name{
+    flex:1;
+    font-weight:600;
+    font-size:15.5px;
+  }
+  .subject-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .chevron{
+    font-size:12px;
+    color:var(--ink-soft);
+    transition:transform .25s cubic-bezier(.4,0,.2,1);
+  }
+  .subject.open .chevron{transform:rotate(90deg);}
+  .subject-body{
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    overflow:hidden;
+    transition:grid-template-rows .25s cubic-bezier(.4,0,.2,1), opacity .2s ease;
+  }
+  .subject-body-inner{
+    min-height:0;
+    padding:0 16px 16px 16px;
+    border-top:1px dashed var(--paper-line);
+  }
+  .subject.open .subject-body{grid-template-rows:1fr; opacity:1;}
+  .del-subject{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--red);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    cursor:pointer;
+    padding:4px 6px;
+  }
+  .edit-mode .del-subject{display:inline-block;}
+
+  .section-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:14px 0 8px;
+  }
+  ul.item-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.item-list li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 0;
+    font-size:14px;
+    border-bottom:1px solid var(--paper-line);
+  }
+  ul.item-list li.pending{opacity:.55;}
+  ul.item-list li:last-child{border-bottom:none;}
+  ul.item-list li .bullet{
+    color:var(--amber);
+    font-size:13px;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    min-width:20px;
+    flex:0 0 auto;
+  }
+  ul.item-list li .txt{flex:1;}
+  ul.item-list li .del-item{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--red);
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+  }
+  .edit-mode ul.item-list li .del-item{display:block;}
+
+  .empty{
+    color:var(--ink-soft);
+    font-size:13px;
+    font-style:italic;
+    padding:4px 0;
+  }
+
+  .add-item-row{
+    display:none;
+    gap:6px;
+    margin-top:8px;
+  }
+  .edit-mode .add-item-row{display:flex;}
+  .add-item-row input{
+    flex:1;
+    padding:7px 10px;
+    border:1px solid var(--paper-line);
+    border-radius:6px;
+    font-size:13px;
+  }
+  .add-item-row button{
+    background:var(--green);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:0 12px;
+    font-size:12px;
+    cursor:pointer;
+  }
+
+  .modal-bg{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(30,42,68,.5);
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .modal-bg.show{display:flex;}
+  .modal{
+    background:var(--card);
+    border-radius:14px;
+    padding:22px;
+    width:100%;
+    max-width:320px;
+  }
+  .modal h3{
+    margin:0 0 12px;
+    font-family:'Fraunces',serif;
+    font-size:19px;
+  }
+  .modal input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--paper-line);
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:10px;
+  }
+  .modal-actions{display:flex;gap:8px;}
+  .modal-actions button{
+    flex:1;
+    padding:9px;
+    border-radius:8px;
+    border:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-ghost{background:transparent;border:1px solid var(--paper-line) !important;color:var(--ink-soft);}
+  .err{color:var(--red);font-size:12px;margin:-4px 0 8px;display:none;}
+  .err.show{display:block;}
+
+  .loading, .no-subj{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    padding:30px 0;
+  }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s, transform .2s;
+    z-index:100;
+    max-width:88%;
+    text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast.toast-error{background:var(--red);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-actions">
+    <button class="icon-btn" id="refreshBtn" title="Refresh">&#8635;</button>
+    <button class="lock-btn" id="lockBtn">Edit</button>
+  </div>
+  <div class="eyebrow">Northern University Bangladesh</div>
+  <h1>NUB Assignment &<br>Lab Report List</h1>
+  <div class="meta-line" id="metaProgram"></div>
+  <div class="meta-line meta-sub" id="metaBatchSection"></div>
+</header>
+
+<div class="container">
+  <div class="sem-tabs" id="semTabs"></div>
+
+  <div class="dashboard">
+    <div class="stat"><div class="num" id="statSubjects">-</div><div class="lbl">Subjects</div></div>
+    <div class="stat"><div class="num" id="statAssign">-</div><div class="lbl">Assignments</div></div>
+    <div class="stat"><div class="num" id="statLab">-</div><div class="lbl">Lab Reports</div></div>
+  </div>
+
+  <div class="archive-banner" id="archiveBanner">Viewing an earlier semester, kept here for reference</div>
+  <div class="edit-banner" id="editBanner">EDIT MODE ON — changes save for everyone</div>
+
+  <div class="add-subject-row" id="addSubjectRow">
+    <input type="text" id="newSubjectInput" placeholder="New subject name">
+    <button id="addSubjectBtn">+ Add</button>
+  </div>
+
+  <div id="subjectsList">
+    <div class="loading">
+      <div class="skel-card"></div>
+      <div class="skel-card"></div>
+      <div class="skel-card"></div>
+    </div>
+  </div>
+  <div id="verFooter" style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-dim);opacity:0.5;margin-top:24px;"></div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Edit Access</h3>
+    <input type="password" id="pwInput" placeholder="Password">
+    <div class="err" id="pwErr">Wrong password. Please try again.</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="pwCancel">Cancel</button>
+      <button class="btn-primary" id="pwSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="semModalBg">
+  <div class="modal">
+    <h3>New Semester</h3>
+    <input type="text" id="semLabelInput" placeholder="Semester name (e.g. Semester 4)">
+    <div class="err" id="semErr">Could not add semester. Try again.</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="semCancel">Cancel</button>
+      <button class="btn-primary" id="semSubmit">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "NUB2026CR";
+const API_URL = "https://script.google.com/macros/s/AKfycbyKFVcvvHy56kFR6zWj2wRbOrKnoB6433Fqg3fWucGk0V26UVd8Nn_LTcxLGYr4XIKRhw/exec";
+const POLL_MS = 45000;
+const EDIT_SESSION_KEY = "nubEditUnlocked";
+
+let semesters = [];
+let meta = {};
+let activeSemesterId = null;
+let editMode = false;
+let loadError = false;
+let pendingWrites = 0;
+let isPolling = false;
+let pollTimer = null;
+const openIds = new Set();
+let lastSubjectsSig = null;
+
+const subjectsListEl = document.getElementById('subjectsList');
+const semTabsEl = document.getElementById('semTabs');
+const archiveBanner = document.getElementById('archiveBanner');
+const editBanner = document.getElementById('editBanner');
+const addSubjectRow = document.getElementById('addSubjectRow');
+const lockBtn = document.getElementById('lockBtn');
+const refreshBtn = document.getElementById('refreshBtn');
+const modalBg = document.getElementById('modalBg');
+const pwInput = document.getElementById('pwInput');
+const pwErr = document.getElementById('pwErr');
+const semModalBg = document.getElementById('semModalBg');
+const semLabelInput = document.getElementById('semLabelInput');
+const semErr = document.getElementById('semErr');
+const semSubmit = document.getElementById('semSubmit');
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function isTemp(id){ return id.startsWith('tmp_'); }
+function getActiveSemester(){ return semesters.find(s => s.id === activeSemesterId) || null; }
+function latestSemesterId(){ return semesters.length ? semesters[semesters.length - 1].id : null; }
+function findSubject(id){
+  for(const sem of semesters){
+    const found = sem.subjects.find(s => s.id === id);
+    if(found) return found;
+  }
+  return null;
+}
+function allSubjectIds(semArr){ return semArr.flatMap(s => s.subjects.map(x => x.id)); }
+
+function persistEditSession(on){
+  try{
+    if(on) sessionStorage.setItem(EDIT_SESSION_KEY, '1');
+    else sessionStorage.removeItem(EDIT_SESSION_KEY);
+  }catch(e){}
+}
+function restoreEditSession(){
+  try{ return sessionStorage.getItem(EDIT_SESSION_KEY) === '1'; }
+  catch(e){ return false; }
+}
+
+function showToast(msg, isErr){
+  let t = document.getElementById('toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' toast-error' : '');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { t.className = 'toast'; }, 3200);
+}
+
+function hasActiveTyping(){
+  const el = document.activeElement;
+  if(!el || el.tagName !== 'INPUT' || el.id === 'pwInput') return false;
+  return el.value.trim() !== '';
+}
+
+let jsonpCounter = 0;
+function jsonpRequest(params){
+  return new Promise((resolve, reject) => {
+    const cbName = 'nubCb' + (jsonpCounter++) + '_' + Date.now();
+    const script = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('Request timed out')); }, 12000);
+
+    function cleanup(){
+      delete window[cbName];
+      script.remove();
+      clearTimeout(timer);
+    }
+
+    window[cbName] = (data) => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error('Network error')); };
+    script.src = API_URL + '?' + new URLSearchParams({ ...params, callback: cbName }).toString();
+    document.body.appendChild(script);
+  });
+}
+
+async function addSubject(name){
+  const sem = getActiveSemester();
+  if(!sem) return;
+  if(isTemp(sem.id)){
+    showToast('This semester is still saving — wait a second and try again.', true);
+    return;
+  }
+  const tempId = 'tmp_' + uid();
+  const prevIds = new Set(allSubjectIds(semesters));
+  sem.subjects.push({ id: tempId, name, assignments: [], labReports: [] });
+  openIds.add(tempId);
+  render();
+  pendingWrites++;
+  try{
+    const result = await jsonpRequest({ action:'addSubject', name, semesterId: sem.id, password: ADMIN_PASSWORD });
+    if(result.status === 'ok'){
+      semesters = result.semesters;
+      openIds.delete(tempId);
+      const added = allSubjectIds(semesters).filter(id => !prevIds.has(id))[0];
+      if(added) openIds.add(added);
+    } else {
+      sem.subjects = sem.subjects.filter(s => s.id !== tempId);
+      showToast(result.message || 'Could not add subject.', true);
+    }
+  }catch(e){
+    sem.subjects = sem.subjects.filter(s => s.id !== tempId);
+    showToast('Network problem, subject not saved.', true);
+  }finally{
+    pendingWrites--;
+    render();
+  }
+}
+
+async function addItem(subjId, field, name){
+  const subj = findSubject(subjId);
+  if(!subj) return;
+  if(isTemp(subjId)){
+    showToast('This subject is still saving — wait a second and try again.', true);
+    return;
+  }
+  const tempId = 'tmp_' + uid();
+  subj[field].push({ id: tempId, name });
+  openIds.add(subjId);
+  render();
+  pendingWrites++;
+  try{
+    const result = await jsonpRequest({ action:'addItem', subjectId: subjId, type: field, name, password: ADMIN_PASSWORD });
+    if(result.status === 'ok'){
+      semesters = result.semesters;
+    } else {
+      const s2 = findSubject(subjId);
+      if(s2) s2[field] = s2[field].filter(x => x.id !== tempId);
+      showToast(result.message || 'Could not add item.', true);
+    }
+  }catch(e){
+    const s2 = findSubject(subjId);
+    if(s2) s2[field] = s2[field].filter(x => x.id !== tempId);
+    showToast('Network problem, item not saved.', true);
+  }finally{
+    pendingWrites--;
+    render();
+  }
+}
+
+async function deleteSubject(id){
+  const subj = findSubject(id);
+  if(!subj || !confirm(`Delete subject "${subj.name}"?`)) return;
+  const backup = semesters;
+  semesters = semesters.map(sem => ({ ...sem, subjects: sem.subjects.filter(s => s.id !== id) }));
+  openIds.delete(id);
+  render();
+  pendingWrites++;
+  try{
+    const result = await jsonpRequest({ action:'deleteSubject', id, password: ADMIN_PASSWORD });
+    if(result.status === 'ok'){
+      semesters = result.semesters;
+    } else {
+      semesters = backup;
+      showToast(result.message || 'Could not delete subject.', true);
+    }
+  }catch(e){
+    semesters = backup;
+    showToast('Network problem, delete failed.', true);
+  }finally{
+    pendingWrites--;
+    render();
+  }
+}
+
+async function deleteItem(subjId, field, itemId){
+  const backup = semesters;
+  semesters = semesters.map(sem => ({
+    ...sem,
+    subjects: sem.subjects.map(s => s.id === subjId ? { ...s, [field]: s[field].filter(x => x.id !== itemId) } : s)
+  }));
+  openIds.add(subjId);
+  render();
+  pendingWrites++;
+  try{
+    const result = await jsonpRequest({ action:'deleteItem', id: itemId, password: ADMIN_PASSWORD });
+    if(result.status === 'ok'){
+      semesters = result.semesters;
+    } else {
+      semesters = backup;
+      showToast(result.message || 'Could not delete item.', true);
+    }
+  }catch(e){
+    semesters = backup;
+    showToast('Network problem, delete failed.', true);
+  }finally{
+    pendingWrites--;
+    render();
+  }
+}
+
+async function loadData(force){
+  if(pendingWrites > 0 || isPolling) return;
+  if(!force && hasActiveTyping()) return;
+  isPolling = true;
+  try{
+    const result = await jsonpRequest({ action: 'list' });
+    if(pendingWrites > 0) return;
+    if(result.status === 'ok' && Array.isArray(result.semesters)){
+      semesters = result.semesters;
+      meta = result.meta || {};
+      const verEl = document.getElementById('verFooter');
+      if(verEl) verEl.textContent = result.backendVersion ? ('backend: ' + result.backendVersion) : 'backend: unknown (old deployment)';
+      if(!activeSemesterId || !semesters.some(s => s.id === activeSemesterId)){
+        activeSemesterId = latestSemesterId();
+      }
+      loadError = false;
+      try{ localStorage.setItem('nubCache', JSON.stringify({ semesters, meta, ts: Date.now() })); }catch(e){}
+    } else {
+      loadError = true;
+    }
+    render();
+  }catch(e){
+    loadError = true;
+    if(semesters.length === 0) render();
+  }finally{
+    isPolling = false;
+  }
+}
+
+// Instant-load: paint last-known data from localStorage immediately on
+// open, before the network round-trip to Apps Script (which is often
+// slow, several seconds) even starts. A fresh load then quietly
+// replaces it once the real request finishes.
+function loadFromCache(){
+  try{
+    const raw = localStorage.getItem('nubCache');
+    if(!raw) return false;
+    const cached = JSON.parse(raw);
+    if(!cached || !Array.isArray(cached.semesters) || !cached.semesters.length) return false;
+    semesters = cached.semesters;
+    meta = cached.meta || {};
+    activeSemesterId = latestSemesterId();
+    render();
+    return true;
+  }catch(e){ return false; }
+}
+
+function renderMeta(){
+  document.getElementById('metaProgram').textContent = meta.Program || '';
+  const parts = [];
+  if(meta.Batch) parts.push('Batch ' + meta.Batch);
+  if(meta.Section) parts.push('Section ' + meta.Section);
+  document.getElementById('metaBatchSection').textContent = parts.join(' \u00b7 ');
+}
+
+function renderSemTabs(){
+  const shouldShow = semesters.length > 1 || editMode;
+  if(!shouldShow){
+    semTabsEl.classList.remove('show');
+    semTabsEl.innerHTML = '';
+    return;
+  }
+  semTabsEl.classList.add('show');
+  const latestId = latestSemesterId();
+  let html = semesters.map(sem => `
+    <button class="sem-tab${sem.id === activeSemesterId ? ' active' : ''}" data-sem="${sem.id}">
+      ${escapeHtml(sem.label)}${sem.id !== latestId ? '<span class="archived-dot"></span>' : ''}
+    </button>
+  `).join('');
+  if(editMode){
+    html += `<button class="sem-tab sem-tab-add" id="addSemBtn">+ New Semester</button>`;
+  }
+  semTabsEl.innerHTML = html;
+  semTabsEl.querySelectorAll('[data-sem]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSemesterId = btn.getAttribute('data-sem');
+      render();
+    });
+  });
+  const addSemBtn = document.getElementById('addSemBtn');
+  if(addSemBtn){
+    addSemBtn.addEventListener('click', () => {
+      semLabelInput.value = '';
+      semErr.classList.remove('show');
+      semModalBg.classList.add('show');
+      semLabelInput.focus();
+    });
+  }
+}
+
+function updateStats(subs){
+  document.getElementById('statSubjects').textContent = subs.length;
+  document.getElementById('statAssign').textContent = subs.reduce((s,x) => s + x.assignments.length, 0);
+  document.getElementById('statLab').textContent = subs.reduce((s,x) => s + x.labReports.length, 0);
+}
+
+function render(){
+  renderMeta();
+  renderSemTabs();
+
+  const sem = getActiveSemester();
+  const subs = sem ? sem.subjects : [];
+  updateStats(subs);
+
+  document.body.classList.toggle('edit-mode', editMode);
+  editBanner.classList.toggle('show', editMode);
+  addSubjectRow.classList.toggle('show', editMode);
+  archiveBanner.classList.toggle('show', !!sem && sem.id !== latestSemesterId());
+
+  if(subs.length === 0){
+    const msg = loadError
+      ? 'Could not reach the backend. Check your internet connection.'
+      : (editMode ? 'No subjects added yet. Type a name above and press Add.' : 'No subjects added yet.');
+    subjectsListEl.innerHTML = `<div class="no-subj">${msg}</div>`;
+    return;
+  }
+
+  const subsSig = editMode + '|' + JSON.stringify(subs);
+  if(subsSig === lastSubjectsSig) return;
+  lastSubjectsSig = subsSig;
+
+  subjectsListEl.innerHTML = subs.map((subj, i) => `
+    <div class="subject${isTemp(subj.id) ? ' pending' : ''}" data-id="${subj.id}">
+      <div class="subject-head" data-toggle="${subj.id}">
+        <div class="idx">${String(i+1).padStart(2,'0')}</div>
+        <div class="subject-name">${escapeHtml(subj.name)}</div>
+        <div class="subject-meta">${subj.assignments.length}A &middot; ${subj.labReports.length}L</div>
+        <button class="del-subject" data-delsubj="${subj.id}" title="Delete subject">&#10005;</button>
+        <div class="chevron">&#9656;</div>
+      </div>
+      <div class="subject-body">
+        <div class="subject-body-inner">
+        <div class="section-title">Assignments</div>
+        <ul class="item-list">
+          ${subj.assignments.length ? subj.assignments.map((a, ai) => `
+            <li class="${isTemp(a.id) ? 'pending' : ''}"><span class="bullet">${ai+1}.</span><span class="txt">${escapeHtml(a.name)}</span>
+            <button class="del-item" data-delitem="${subj.id}|assignments|${a.id}">&#10005;</button></li>
+          `).join('') : '<li class="empty">No assignments yet</li>'}
+        </ul>
+        <div class="add-item-row">
+          <input type="text" placeholder="Assignment name" data-addinput="${subj.id}|assignments">
+          <button data-additembtn="${subj.id}|assignments">+ Add</button>
+        </div>
+
+        <div class="section-title">Lab Reports</div>
+        <ul class="item-list">
+          ${subj.labReports.length ? subj.labReports.map((a, ai) => `
+            <li class="${isTemp(a.id) ? 'pending' : ''}"><span class="bullet">${ai+1}.</span><span class="txt">${escapeHtml(a.name)}</span>
+            <button class="del-item" data-delitem="${subj.id}|labReports|${a.id}">&#10005;</button></li>
+          `).join('') : '<li class="empty">No lab reports yet</li>'}
+        </ul>
+        <div class="add-item-row">
+          <input type="text" placeholder="Lab report name" data-addinput="${subj.id}|labReports">
+          <button data-additembtn="${subj.id}|labReports">+ Add</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  attachRowEvents();
+  document.querySelectorAll('.subject').forEach(card => {
+    if(openIds.has(card.dataset.id)) card.classList.add('open');
+  });
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function attachRowEvents(){
+  document.querySelectorAll('[data-toggle]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if(e.target.closest('.del-subject')) return;
+      const card = el.closest('.subject');
+      card.classList.toggle('open');
+      const id = card.dataset.id;
+      if(card.classList.contains('open')) openIds.add(id); else openIds.delete(id);
+    });
+  });
+  document.querySelectorAll('[data-delsubj]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteSubject(el.getAttribute('data-delsubj'));
+    });
+  });
+  document.querySelectorAll('[data-additembtn]').forEach(el => {
+    el.addEventListener('click', () => {
+      const [subjId, field] = el.getAttribute('data-additembtn').split('|');
+      const input = document.querySelector(`[data-addinput="${subjId}|${field}"]`);
+      const val = input.value.trim();
+      if(!val) return;
+      input.value = '';
+      addItem(subjId, field, val);
+    });
+  });
+  document.querySelectorAll('[data-addinput]').forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if(e.key !== 'Enter') return;
+      const btn = document.querySelector(`[data-additembtn="${el.getAttribute('data-addinput')}"]`);
+      if(btn) btn.click();
+    });
+  });
+  document.querySelectorAll('[data-delitem]').forEach(el => {
+    el.addEventListener('click', () => {
+      const [subjId, field, itemId] = el.getAttribute('data-delitem').split('|');
+      deleteItem(subjId, field, itemId);
+    });
+  });
+}
+
+document.getElementById('addSubjectBtn').addEventListener('click', () => {
+  const input = document.getElementById('newSubjectInput');
+  const val = input.value.trim();
+  if(!val) return;
+  input.value = '';
+  addSubject(val);
+});
+document.getElementById('newSubjectInput').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') document.getElementById('addSubjectBtn').click();
+});
+
+lockBtn.addEventListener('click', () => {
+  if(editMode){
+    editMode = false;
+    persistEditSession(false);
+    lockBtn.textContent = 'Edit';
+    lockBtn.classList.remove('on');
+    render();
+  } else {
+    modalBg.classList.add('show');
+    pwErr.classList.remove('show');
+    pwInput.value = '';
+    pwInput.focus();
+  }
+});
+document.getElementById('pwCancel').addEventListener('click', () => {
+  modalBg.classList.remove('show');
+});
+document.getElementById('pwSubmit').addEventListener('click', tryUnlock);
+pwInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') tryUnlock(); });
+
+function tryUnlock(){
+  if(pwInput.value === ADMIN_PASSWORD){
+    editMode = true;
+    persistEditSession(true);
+    lockBtn.textContent = 'Editing';
+    lockBtn.classList.add('on');
+    modalBg.classList.remove('show');
+    render();
+  } else {
+    pwErr.classList.add('show');
+  }
+}
+
+document.getElementById('semCancel').addEventListener('click', () => {
+  semModalBg.classList.remove('show');
+});
+semSubmit.addEventListener('click', saveNewSemester);
+semLabelInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') saveNewSemester(); });
+
+async function saveNewSemester(){
+  const label = semLabelInput.value.trim();
+  if(!label){
+    semErr.textContent = 'Please enter a semester name.';
+    semErr.classList.add('show');
+    return;
+  }
+  semErr.classList.remove('show');
+  semSubmit.disabled = true;
+  const prevIds = new Set(semesters.map(s => s.id));
+  const tempId = 'tmp_' + uid();
+  semesters = [...semesters, { id: tempId, label, subjects: [] }];
+  activeSemesterId = tempId;
+  render();
+  pendingWrites++;
+  try{
+    const result = await jsonpRequest({ action:'addSemester', label, password: ADMIN_PASSWORD });
+    if(result.status === 'ok'){
+      semesters = result.semesters;
+      const newId = semesters.map(s => s.id).find(id => !prevIds.has(id));
+      activeSemesterId = newId || latestSemesterId();
+      semModalBg.classList.remove('show');
+      showToast('New semester added — now add subjects to it.');
+    } else {
+      semesters = semesters.filter(s => s.id !== tempId);
+      activeSemesterId = latestSemesterId();
+      semErr.textContent = result.message || 'Could not add semester.';
+      semErr.classList.add('show');
+    }
+  }catch(e){
+    semesters = semesters.filter(s => s.id !== tempId);
+    activeSemesterId = latestSemesterId();
+    semErr.textContent = 'Network problem, not saved.';
+    semErr.classList.add('show');
+  }finally{
+    pendingWrites--;
+    semSubmit.disabled = false;
+    render();
+  }
+}
+
+refreshBtn.addEventListener('click', () => {
+  refreshBtn.classList.add('spin');
+  loadData(true).finally(() => setTimeout(() => refreshBtn.classList.remove('spin'), 300));
+});
+
+function startPolling(){
+  stopPolling();
+  pollTimer = setInterval(() => loadData(false), POLL_MS);
+}
+function stopPolling(){
+  if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible'){
+    loadData(true);
+    startPolling();
+  } else {
+    stopPolling();
+  }
+});
+
+editMode = restoreEditSession();
+if(editMode){
+  lockBtn.textContent = 'Editing';
+  lockBtn.classList.add('on');
+}
+loadFromCache();
+loadData(true);
+startPolling();
+</script>
+</body>
+</html>
